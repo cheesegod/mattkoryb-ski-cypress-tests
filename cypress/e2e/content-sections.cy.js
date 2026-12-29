@@ -41,6 +41,7 @@ describe('Portfolio - Experience', () => {
   })
 
   const expectedRoles = [
+    'Forward Deployed Engineer',
     'Staff Test Infrastructure Engineer',
     'Quality Assurance Analyst',
     'Senior Mobile Quality Assurance Engineer',
@@ -85,6 +86,18 @@ describe('Portfolio - Contact', () => {
       cy.contains('a', 'LinkedIn').shouldOpenSafely('https://www.linkedin.com/in/mattkorybski/')
 
       cy.contains('a', 'GitHub').shouldOpenSafely('https://github.com/cheesegod')
+    })
+  })
+
+  it('offers a resume download that serves a PDF', () => {
+    cy.get('#contact')
+      .contains('a', 'Download Resume')
+      .should('have.attr', 'download', 'Matthew_Korybski_Resume.pdf')
+      .and('have.attr', 'href', 'resume.pdf')
+
+    cy.request('/resume.pdf').then((response) => {
+      expect(response.status).to.eq(200)
+      expect(response.headers['content-type']).to.include('application/pdf')
     })
   })
 })
